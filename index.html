@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الراية والبراءة – اختبار تفاعلي</title>
+
+<style>
+body{
+  font-family: "Cairo", Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+  direction:rtl;
+}
+header{
+  background:#2e7d32;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+section{
+  background:white;
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+h2{
+  color:#2e7d32;
+  border-bottom:2px solid #ddd;
+  padding-bottom:10px;
+}
+.question{
+  margin:15px 0;
+  padding:10px;
+  background:#fafafa;
+  border-right:4px solid #2e7d32;
+}
+button{
+  padding:6px 14px;
+  margin:5px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+.true{background:#2e7d32;color:white;}
+.false{background:#c62828;color:white;}
+.choice{
+  display:block;
+  margin:6px 0;
+}
+.result{
+  margin-top:8px;
+  font-weight:bold;
+}
+.correct{color:#2e7d32;}
+.wrong{color:#c62828;}
+footer{
+  text-align:center;
+  padding:15px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>قصة الراية والبراءة</h1>
+<p>اختبار فهم وقواعد – تفاعلي</p>
+</header>
+
+<section>
+<h2>🟢 صح أم خطأ</h2>
+
+<div class="question" data-answer="true">
+1- تعالج قصة الراية والبراءة قضية التربية والتعليم وبناء الوعي الوطني.<br>
+<button class="true" onclick="checkTF(this,true)">صح</button>
+<button class="false" onclick="checkTF(this,false)">خطأ</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="false">
+2- استخدم الكاتب فقط اللغة الفصحى.<br>
+<button class="true" onclick="checkTF(this,true)">صح</button>
+<button class="false" onclick="checkTF(this,false)">خطأ</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="true">
+3- ترمز "الراية" إلى الوطن والانتماء والكرامة.<br>
+<button class="true" onclick="checkTF(this,true)">صح</button>
+<button class="false" onclick="checkTF(this,false)">خطأ</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="false">
+4- شخصية المدير الأول شخصية سلبية لا تهتم بالطلاب.<br>
+<button class="true" onclick="checkTF(this,true)">صح</button>
+<button class="false" onclick="checkTF(this,false)">خطأ</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="true">
+5- ترمز "البراءة" إلى الطفولة والنقاء والجيل الجديد.<br>
+<button class="true" onclick="checkTF(this,true)">صح</button>
+<button class="false" onclick="checkTF(this,false)">خطأ</button>
+<div class="result"></div>
+</div>
+
+</section>
+
+<section>
+<h2>🎯 اختيار من متعدد – أزمنة الفعل</h2>
+
+<div class="question" data-answer="c">
+1- الفعل "رفعَ" يدل على:
+<label class="choice"><input type="radio" name="q1" value="a"> مضارع</label>
+<label class="choice"><input type="radio" name="q1" value="b"> أمر</label>
+<label class="choice"><input type="radio" name="q1" value="c"> ماضٍ</label>
+<label class="choice"><input type="radio" name="q1" value="d"> اسم</label>
+<button onclick="checkMC(this,'q1')">تحقق</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="b">
+2- الفعل "يكتبُ" هو فعل:
+<label class="choice"><input type="radio" name="q2" value="a"> ماضٍ</label>
+<label class="choice"><input type="radio" name="q2" value="b"> مضارع</label>
+<label class="choice"><input type="radio" name="q2" value="c"> أمر</label>
+<label class="choice"><input type="radio" name="q2" value="d"> مصدر</label>
+<button onclick="checkMC(this,'q2')">تحقق</button>
+<div class="result"></div>
+</div>
+
+<div class="question" data-answer="c">
+3- "احفظْ الدرسَ جيدًا" نوع الفعل:
+<label class="choice"><input type="radio" name="q3" value="a"> ماضٍ</label>
+<label class="choice"><input type="radio" name="q3" value="b"> مضارع</label>
+<label class="choice"><input type="radio" name="q3" value="c"> أمر</label>
+<label class="choice"><input type="radio" name="q3" value="d"> اسم</label>
+<button onclick="checkMC(this,'q3')">تحقق</button>
+<div class="result"></div>
+</div>
+
+</section>
+
+<footer>
+© نسرين شقيرات - سماح عويضة
+</footer>
+
+<script>
+function checkTF(btn,choice){
+  let q = btn.parentElement;
+  let answer = q.dataset.answer === "true";
+  let result = q.querySelector(".result");
+  if(choice === answer){
+    result.innerHTML = "✅ إجابة صحيحة";
+    result.className="result correct";
+  }else{
+    result.innerHTML = "❌ إجابة خاطئة";
+    result.className="result wrong";
+  }
+}
+
+function checkMC(btn,group){
+  let q = btn.parentElement;
+  let correct = q.dataset.answer;
+  let selected = document.querySelector('input[name="'+group+'"]:checked');
+  let result = q.querySelector(".result");
+  if(!selected){
+    result.innerHTML="⚠️ اختر إجابة أولًا";
+    result.className="result wrong";
+    return;
+  }
+  if(selected.value === correct){
+    result.innerHTML="✅ إجابة صحيحة";
+    result.className="result correct";
+  }else{
+    result.innerHTML="❌ إجابة خاطئة";
+    result.className="result wrong";
+  }
+}
+</script>
+
+</body>
+</html>
